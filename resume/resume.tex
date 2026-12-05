@@ -1,0 +1,289 @@
+%===============================================================================
+% Armaan Shafiq Mangaonkar - Resume (Overleaf-ready LaTeX)
+% Compiler: pdfLaTeX (Overleaf default)
+% Paper: A4
+%===============================================================================
+\documentclass[10pt,a4paper]{article}
+
+%-------------------------------------------------------------------------------
+% PACKAGES
+%-------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Clean sans-serif font (Overleaf-safe).
+% Tip: You can swap helvet for \usepackage[default]{lato} or \usepackage{inter}
+% if you prefer a different sans-serif family on Overleaf.
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Margins (tight, matching the original PDF layout; adjust here if needed)
+\usepackage[a4paper, top=0.32in, bottom=0.35in, left=0.32in, right=0.32in]{geometry}
+
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{tfrupee}       % Provides \rupee for the Indian Rupee symbol (₹)
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+
+%-------------------------------------------------------------------------------
+% SECTION FORMATTING
+%-------------------------------------------------------------------------------
+\titleformat{\section}
+  {\normalsize\bfseries\uppercase}
+  {}
+  {0em}
+  {}
+  [\vspace{-0.45em}\titlerule]
+
+\titlespacing*{\section}{0pt}{0.55em}{0.32em}
+
+%-------------------------------------------------------------------------------
+% LIST FORMATTING
+%-------------------------------------------------------------------------------
+\setlist[itemize]{
+  leftmargin=1.2em,
+  itemsep=0.12em,
+  parsep=0pt,
+  topsep=0.15em,
+  partopsep=0pt
+}
+
+%-------------------------------------------------------------------------------
+% CUSTOM RESUME MACROS (Easy to edit & add new entries)
+%-------------------------------------------------------------------------------
+% \resumeEntry{Title}{Date}{Subtitle / Tech Stack}{Location / Links}
+\newcommand{\resumeEntry}[4]{%
+  \vspace{0.22em}%
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r @{}}
+    \textbf{#1} & \textbf{#2}%
+    \if\relax\detokenize{#3#4}\relax\else \\ {\small #3} & {\small #4} \fi
+  \end{tabular*}%
+  \vspace{0.05em}%
+}
+
+% Shorthand for underlined clickable links
+\newcommand{\rlink}[2]{\href{#1}{\underline{#2}}}
+
+%===============================================================================
+% DOCUMENT
+%===============================================================================
+\begin{document}
+
+%-------------------------------------------------------------------------------
+% HEADER
+%-------------------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries Armaan Shafiq Mangaonkar}\\[0.25em]
+  {\small Goregaon, Mumbai, India}\\[0.25em]
+  {\small
+    \faPhone*\ +91 8424952906 \quad
+    \faEnvelope\ \href{mailto:armaanshaikh0706@gmail.com}{armaanshaikh0706@gmail.com} \quad
+    \faGlobe\ \href{https://armaan-mangaonkar.vercel.app/}{armaan-mangaonkar.vercel.app} \quad
+    \faGithub\ \href{https://github.com/armnJs}{armnJs} \quad
+    \faLinkedin\ \href{https://www.linkedin.com/in/armaan-mangaonkar-88620a298/}{armaan-mangaonkar}%
+  }
+\end{center}
+\vspace{-0.35em}
+
+%-------------------------------------------------------------------------------
+% PROFESSIONAL SUMMARY
+%-------------------------------------------------------------------------------
+\section{Professional Summary}
+{\small
+Detail-oriented Junior Data Analyst \& Data Science Graduate with expertise in \textbf{SQL}, \textbf{Python (Pandas, Scikit-learn)}, \textbf{Power BI}, \textbf{Tableau}, and \textbf{Exploratory Data Analysis (EDA)}. Experienced in building machine learning classification pipelines (\textbf{0.807 ROC-AUC}), constructing BI dashboards, competing in national hackathons (VibeHack, TLN), and directing campus esports events. Proven leadership, public vocal skills, and technical adaptability across data analysis and AI innovations.
+}
+
+%-------------------------------------------------------------------------------
+% LEADERSHIP & EXPERIENCE
+%-------------------------------------------------------------------------------
+\section{Leadership \& Experience}
+
+\resumeEntry
+  {Nexus Arena Esports Tournament --- Event Organizer}
+  {2025}
+  {\textit{Head Event Coordinator \& Public Host / Vocal Lead}}
+  {M.L. Dahanukar College}
+\begin{itemize}\small
+  \item Conceptualized and organized \textbf{Nexus Arena}, a major college BGMI esports tournament in \textbf{Solo} and \textbf{Squad} competitive formats.
+  \item Led live shoutcasting, public announcements, and vocal coordination for \textbf{24 Squads (96 players)} and \textbf{20 Solo participants (115+ total players)}.
+  \item Significantly enhanced \textbf{vocal communication}, public crowd engagement, conflict resolution, and high-pressure event leadership.
+\end{itemize}
+
+\resumeEntry
+  {Rotaract Club of ML Dahanukar}
+  {August 2025 -- Present}
+  {\textit{Director of Administration}}
+  {Mumbai, India}
+\begin{itemize}\small
+  \item Oversee administrative operations, asset allocation, and data tracking for major club initiatives across a high-active student body.
+  \item Streamlined internal documentation workflows and digital communication channels, improving operational clarity and efficiency by \textbf{35\%}.
+\end{itemize}
+
+\resumeEntry
+  {Rotaract Club of ML Dahanukar}
+  {July 2024 -- August 2025}
+  {\textit{General Body Member}}
+  {Mumbai, India}
+\begin{itemize}\small
+  \item Collaborated on community outreach projects and social campaigns, managing logistics and member engagement for \textbf{200+ attendees}.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% DATA ANALYTICS PROJECTS
+%-------------------------------------------------------------------------------
+\section{Data Analytics Projects}
+
+\resumeEntry
+  {Customer Churn Analysis \& ML Retention Pipeline}
+  {Sep 2026}
+  {Python, Scikit-Learn, Pandas, Matplotlib, Seaborn, Machine Learning}
+  {\rlink{https://github.com/armaanshaikh0706}{GitHub}}
+\begin{itemize}\small
+  \item Built an end-to-end Machine Learning pipeline to identify customer churn drivers across contract types, payment delays, and support tickets.
+  \item Mitigated class imbalance (\texttt{class\_weight='balanced'}) using \textbf{Random Forest}, achieving \textbf{74.7\% Recall} and \textbf{0.807 ROC-AUC} score.
+  \item Discovered key retention risk levers: Monthly contract subscribers churn at \textbf{\textasciitilde{}38\% vs 10\%} for annual plans, and users with \textbf{>4 support calls present 3x churn risk}.
+\end{itemize}
+
+\resumeEntry
+  {Caffeine Intake Data Analysis \& BI Dashboards}
+  {Aug 2024 -- Oct 2024}
+  {Python, Pandas, Tableau, Advanced Excel}
+  {\rlink{https://github.com/armaanshaikh0706}{GitHub}}
+\begin{itemize}\small
+  \item Processed and cleaned multi-demographic intake data using \textbf{Python (Pandas)} and \textbf{Excel} to uncover daily consumption trends.
+  \item Designed interactive \textbf{Tableau dashboards} translating complex nutritional metrics into actionable health dashboards for stakeholders.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% HACKATHONS & COMPETITIONS
+%-------------------------------------------------------------------------------
+\section{Hackathons \& Competitions}
+
+\resumeEntry
+  {VibeHack --- Team OnlyBugs: Clinkt E-Commerce Revenue Recovery}
+  {Sep 2026}
+  {Python, Flask, Chart.js, Pandas, Data Analytics, Inventory Optimization}
+  {\rlink{https://github.com/armaanshaikh0706}{Project Link}}
+\begin{itemize}\small
+  \item Developed a full-stack analytics solution investigating e-commerce funnel bottlenecks across 1,100+ product-days and user interaction logs.
+  \item Identified a \textbf{70.5\% cart abandonment rate} causing \textbf{\rupee 84.8k revenue loss}; engineered a demand-signal inventory reordering model (ROP) and category re-weighting matrix.
+  \item Built a live \textbf{Flask REST API} backend and interactive \textbf{Chart.js BI Dashboard} featuring real-time revenue recovery simulation.
+\end{itemize}
+
+\resumeEntry
+  {TLN Hackathon --- Sentinel Guard AI Platform}
+  {Sep 2026}
+  {Next.js, AI SDK, Python, Vercel, Security Analytics}
+  {\rlink{https://sentinel-guard-ai-delta.vercel.app/}{Live Link} \textbar{} \rlink{https://github.com/armnJs/sentinel-guard-ai}{GitHub}}
+\begin{itemize}\small
+  \item Architected \textbf{Sentinel Guard AI} during TLN Hackathon, an intelligent security platform for real-time automated threat detection and incident analytics.
+  \item Deployed live production application on Vercel featuring interactive security dashboards and automated AI response workflows.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% SIDE PROJECTS & INNOVATION
+%-------------------------------------------------------------------------------
+\section{Side Projects \& Innovation}
+
+\resumeEntry
+  {Sentinel Guard AI --- Autonomous AI Security Platform}
+  {Sep 2026}
+  {Next.js, AI SDK, Python, Vercel, Security Analytics}
+  {\rlink{https://sentinel-guard-ai-delta.vercel.app/}{Live Link} \textbar{} \rlink{https://github.com/armnJs/sentinel-guard-ai}{GitHub}}
+\begin{itemize}\small
+  \item Engineered an autonomous AI security hub featuring real-time threat telemetry, intelligent incident reporting, and automated security response workflows.
+\end{itemize}
+
+\resumeEntry
+  {Autonomous AI Form Filler Agent}
+  {Jan 2025 -- Present}
+  {Python, FastAPI, Google Gemini AI SDK, Playwright, WebSockets}
+  {\rlink{https://github.com/armaanshaikh0706}{Code Link}}
+\begin{itemize}\small
+  \item Architected an \textbf{AI-powered web automation agent} using \textbf{FastAPI} and \textbf{Playwright} to parse dynamic web forms and auto-fill responses based on user persona context.
+\end{itemize}
+
+\resumeEntry
+  {VirtualGarage - Vehicle Expense \& Analytics Hub}
+  {Nov 2024 -- Dec 2024}
+  {JavaScript (ES6+), Modern CSS3, HTML5, LocalStorage, Web Analytics}
+  {\rlink{https://armaan-mangaonkar.vercel.app/}{Live Link}}
+\begin{itemize}\small
+  \item Engineered a dynamic web app for tracking vehicle expenses, maintenance cycles, and budget breakdowns with sub-50ms local state updates.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% TECHNICAL SKILLS
+%-------------------------------------------------------------------------------
+\section{Technical Skills}
+\begin{itemize}\small
+  \item \textbf{Languages :} Python (Pandas, Scikit-Learn, NumPy, Matplotlib, Seaborn), SQL (T-SQL, PostgreSQL), JavaScript, HTML5/CSS3
+  \item \textbf{Data \& BI Tools :} Power BI, Tableau, Advanced Excel (PivotTables, Lookups), SSMS, Jupyter Notebooks, Git, GitHub
+  \item \textbf{Analytics \& Data Science :} Exploratory Data Analysis (EDA), Customer Churn Analysis, Feature Engineering, Classification Models
+  \item \textbf{Frameworks \& AI :} FastAPI, Google Gemini AI SDK, Playwright, WebSockets, Flask, Next.js
+  \item \textbf{Soft \& Leadership Skills :} Public Speaking, Vocal Communication, Event Management, Stakeholder Coordination, Team Leadership
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% LICENSES & CERTIFICATIONS
+%-------------------------------------------------------------------------------
+\needspace{6\baselineskip}
+\section{Licenses \& Certifications}
+
+\resumeEntry
+  {GenAI Powered Data Analytics --- Tata Group (Forage)}
+  {Jun 2026}
+  {}
+  {}
+\begin{itemize}\small
+  \item Applied \textbf{Generative AI workflows} to automate data cleaning, exploratory data analysis (EDA), and insight generation for corporate datasets.
+\end{itemize}
+
+\resumeEntry
+  {Data Analytics Job Simulation --- Deloitte Australia (Forage)}
+  {May 2026}
+  {}
+  {}
+\begin{itemize}\small
+  \item Executed tasks in dataset quality auditing, interactive dashboard design, and executive data storytelling.
+\end{itemize}
+
+%-------------------------------------------------------------------------------
+% EDUCATION
+%-------------------------------------------------------------------------------
+\needspace{6\baselineskip}
+\section{Education}
+
+\resumeEntry
+  {M.L. Dahanukar College}
+  {2024 -- 2027}
+  {\textit{B.Sc. Data Science (CGPA: 7.4 / 10)}}
+  {Mumbai, Maharashtra}
+
+\resumeEntry
+  {Alpha Junior College}
+  {2024}
+  {\textit{HSC (PCM) --- 54.00\%}}
+  {Mumbai, Maharashtra}
+
+%-------------------------------------------------------------------------------
+% ACHIEVEMENTS & EXTRACURRICULAR
+%-------------------------------------------------------------------------------
+\needspace{6\baselineskip}
+\section{Achievements \& Extracurricular}
+\begin{itemize}\small
+  \item \textbf{Esports Leadership \& Public Speaking:} Organized \textbf{Nexus Arena (BGMI)} managing \textbf{24 Squads \& 20 Solo players}, significantly sharpening vocal communication skills.
+  \item \textbf{Hackathon Competitor:} Competed in national and college hackathons including \textbf{VibeHack (Team OnlyBugs)} and \textbf{TLN Hackathon (Sentinel Guard AI)}.
+  \item \textbf{Technical Lead:} Handled end-to-end technical logistics for \textbf{80+ participants} during 'Social Sutra' Intercollegiate Event.
+  \item \textbf{Security Lead:} Managed event safety operations and team coordination for \textbf{200+ attendees} at 'GlamNGlitz' Event.
+  \item \textbf{Discipline Workshops:} Completed weekly courses in \textbf{AI Tools} and \textbf{Trade Smart (Market Analysis)}.
+\end{itemize}
+
+\end{document}
